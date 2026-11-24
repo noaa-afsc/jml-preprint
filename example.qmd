@@ -1,0 +1,147 @@
+---
+title: "Example Scientific Preprint Document"
+subtitle: "Validation Fixture for the jml-preprint Quarto Extension"
+date: today
+author:
+  - name:
+      given: Alex R.
+      family: Researcher
+    email: alex.researcher@example.org
+    orcid: 0000-0001-2345-6789
+    attributes:
+      corresponding: false
+    affiliations:
+      - ref: afsc
+  - name:
+      given: Josh M.
+      family: London
+    email: josh.london@noaa.gov
+    orcid: 0000-0002-3647-5046
+    attributes:
+      corresponding: true
+    affiliations:
+      - ref: afsc
+      - ref: partner
+  - name:
+      given: Sam K.
+      family: Collaborator
+    email: sam.collaborator@example.org
+    attributes:
+      corresponding: true
+    affiliations:
+      - ref: partner
+affiliations:
+  - id: afsc
+    name: NOAA Fisheries
+    department: Alaska Fisheries Science Center
+    group: Marine Mammal Laboratory
+    address: 7600 Sand Point Way NE
+    city: Seattle
+    region: Washington
+    country: United States
+    postal-code: 98115
+  - id: partner
+    name: Cooperative Institute for Climate, Ocean, and Ecosystem Studies
+    city: Seattle
+    region: Washington
+bibliography: references.json
+format:
+  jml-preprint-html: default
+  jml-preprint-typst: default
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ggplot2)
+library(gt)
+library(ragg)
+
+knitr::opts_chunk$set(dev = "ragg_png")
+
+theme_set(theme_minimal(base_size = 12, base_family = "Source Sans 3"))
+theme_update(
+  plot.title.position = "plot",
+  plot.caption.position = "plot",
+  plot.title = element_text(face = "bold"),
+  panel.grid.minor = element_blank()
+)
+```
+
+## Introduction
+
+This example verifies the `jml-preprint` Quarto extension across HTML (`jml-preprint-html`) and Typst (`jml-preprint-typst`) outputs. Body copy uses STIX Two Text in HTML and New Computer Modern in Typst, paired with Source Sans 3 for headings, captions, and tables [@london2024]. Links such as [Quarto](https://quarto.org) use the brand link color.
+
+### Mathematical Notation
+
+Inline equations such as $N_t = N_0 \exp(r t)$ and display equations verify STIX2 MathJax rendering in HTML and New Computer Modern Math in Typst:
+
+$$
+y_i \sim \text{NegativeBinomial}(\mu_i, \theta), \quad \log(\mu_i) = \beta_0 + \beta_1 x_i + u_{s(i)}
+$$
+
+Key verification points:
+
+- Inline author list with Oxford comma, ORCID icons (HTML), and superscript affiliation indices.
+- Stacked affiliations including department and group metadata.
+- Non-first corresponding authors without leading commas.
+- Consistent caption typography (`#254E70`, Source Sans 3) and `2em` float spacing.
+
+## Results
+
+See @fig-trend and @tbl-summary for float spacing and caption alignment verification.
+
+```{r}
+#| label: fig-trend
+#| fig-cap: "Simulated abundance index over time demonstrating Source Sans 3 plot typography, bottom caption styling, and 2em trailing spacing."
+#| fig-width: 6.5
+#| fig-height: 3.5
+
+set.seed(4817)
+trend_df <- data.frame(
+  year = 2010:2025,
+  index = round(1000 * exp(0.03 * (0:15) + rnorm(16, 0, 0.06)))
+)
+
+ggplot(trend_df, aes(x = year, y = index)) +
+  geom_line(color = "#1C2D42", linewidth = 0.9) +
+  geom_point(color = "#005EA8", size = 2) +
+  labs(
+    title = "Simulated Population Index",
+    x = "Year",
+    y = "Estimated abundance"
+  )
+```
+
+Following paragraph text should maintain comfortable vertical clearance below the figure caption in both HTML and Typst outputs.
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary statistics verifying left-aligned top table captions, tabular numerals in Source Sans 3, and 2em leading spacing."
+
+summary_df <- data.frame(
+  Region = c("Western Aleutians", "Central Aleutians", "Eastern Aleutians"),
+  Estimate = c(2450, 5180, 3890),
+  SE = c(312, 485, 410),
+  Trend = c(-1.4, 0.8, 1.9)
+)
+
+gt(summary_df) |>
+  fmt_number(columns = c(Estimate, SE), decimals = 0) |>
+  fmt_number(columns = Trend, decimals = 1, pattern = "{x}%") |>
+  tab_options(
+    table.font.names = "Source Sans 3",
+    table.font.size = pct(100)
+  ) |>
+  tab_style(
+    style = cell_text(color = "#254E70", weight = "bold"),
+    locations = cells_column_labels()
+  )
+```
+
+Concluding text after the table confirms balanced document rhythm before the bibliography.
+
+## References
+
+::: {#refs}
+:::

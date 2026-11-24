@@ -1,0 +1,9 @@
+/.quarto/
+*_files/
+*_cache/
+example.html
+example.pdf
+example.typ
+.DS_Store
+
+**/*.quarto_ipynb
