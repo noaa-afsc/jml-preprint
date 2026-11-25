@@ -26,6 +26,9 @@ contributes:
     typst:
       mainfont: "New Computer Modern"
       mathfont: "New Computer Modern Math"
+      line-numbers: false
+      line-number-step: 1
+      line-number-scope: document
       template-partials:
         - partials/typst-template.typ
         - partials/typst-show.typ

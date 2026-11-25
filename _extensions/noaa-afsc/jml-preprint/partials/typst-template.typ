@@ -29,6 +29,10 @@
   heading-color: black,
   heading-line-height: none,
   caption-color: rgb("#254E70"),
+  line-numbers: false,
+  line-number-step: 1,
+  line-number-scope: "document",
+  line-number-color: rgb("#4A5568"),
   mathfont: "New Computer Modern Math",
   codefont: none,
   sectionnumbering: none,
@@ -180,7 +184,35 @@
     ]
   }
 
-  doc
+  if line-numbers {
+    let step = calc.max(1, line-number-step)
+    let ln-numbering = n => if calc.rem(n, step) == 0 {
+      text(
+        size: fontsize * 0.75,
+        fill: line-number-color,
+        weight: "regular",
+        style: "normal",
+        number-width: "tabular",
+        ..if heading-family != none { (font: heading-family) } else { (:) },
+      )[#n]
+    }
+    set par.line(
+      numbering: ln-numbering,
+      // Use an absolute clearance derived from body fontsize so line numbers
+      // align vertically across headings, body paragraphs, and captions.
+      number-clearance: fontsize * 1.2,
+      numbering-scope: line-number-scope,
+    )
+    // Suppress line numbers inside figure bodies (images, tables) and footnotes,
+    // while keeping figure and table captions numbered for review references.
+    show figure: set par.line(numbering: none)
+    show figure.caption: set par.line(numbering: ln-numbering)
+    show table: set par.line(numbering: none)
+    show footnote.entry: set par.line(numbering: none)
+    doc
+  } else {
+    doc
+  }
 }
 
 #let article(
@@ -206,6 +238,10 @@
   heading-color: black,
   heading-line-height: none,
   caption-color: rgb("#254E70"),
+  line-numbers: false,
+  line-number-step: 1,
+  line-number-scope: "document",
+  line-number-color: rgb("#4A5568"),
   mathfont: "New Computer Modern Math",
   codefont: none,
   // `none` leaves paragraph leading untouched, so brand.yml's
@@ -254,6 +290,10 @@
     heading-color: heading-color,
     heading-line-height: heading-line-height,
     caption-color: caption-color,
+    line-numbers: line-numbers,
+    line-number-step: line-number-step,
+    line-number-scope: line-number-scope,
+    line-number-color: line-number-color,
     mathfont: mathfont,
     codefont: codefont,
     sectionnumbering: sectionnumbering,

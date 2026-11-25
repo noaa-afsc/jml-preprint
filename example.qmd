@@ -4,6 +4,15 @@ subtitle: "Validation Fixture for the jml-preprint Quarto Extension"
 date: today
 author:
   - name:
+      given: Josh M.
+      family: London
+    email: josh.london@noaa.gov
+    orcid: 0000-0002-3647-5046
+    attributes:
+      corresponding: true
+    affiliations:
+      - ref: afsc
+  - name:
       given: Alex R.
       family: Researcher
     email: alex.researcher@example.org
@@ -13,21 +22,9 @@ author:
     affiliations:
       - ref: afsc
   - name:
-      given: Josh M.
-      family: London
-    email: josh.london@noaa.gov
-    orcid: 0000-0002-3647-5046
-    attributes:
-      corresponding: true
-    affiliations:
-      - ref: afsc
-      - ref: partner
-  - name:
       given: Sam K.
       family: Collaborator
     email: sam.collaborator@example.org
-    attributes:
-      corresponding: true
     affiliations:
       - ref: partner
 affiliations:
@@ -63,7 +60,6 @@ theme_set(theme_minimal(base_size = 12, base_family = "Source Sans 3"))
 theme_update(
   plot.title.position = "plot",
   plot.caption.position = "plot",
-  plot.title = element_text(face = "bold"),
   panel.grid.minor = element_blank()
 )
 ```
