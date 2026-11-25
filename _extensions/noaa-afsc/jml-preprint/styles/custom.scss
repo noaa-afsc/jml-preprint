@@ -75,7 +75,7 @@
 
 /* Insert ", " between corresponding emails without a template-side
    trailing separator */
-.corr-email + .corr-email::before {
+.corr-email+.corr-email::before {
   content: ", ";
 }
 
@@ -99,7 +99,7 @@ caption {
 
 /* Quarto centers HTML table captions by default; keep them left-aligned
    without changing the alignment of figure captions. */
-figure.quarto-float-tbl > figcaption.quarto-float-caption {
+figure.quarto-float-tbl>figcaption.quarto-float-caption {
   text-align: left !important;
 }
 
@@ -117,4 +117,12 @@ figure:has(.quarto-float-caption-top) {
 #quarto-document-content p,
 #quarto-document-content li {
   font-size: 1.15em;
+}
+
+/* Indent consecutive body paragraphs while keeping the first paragraph after
+   headings, display equations, lists, figures, and tables flush left,
+   matching Typst's `par(first-line-indent: 1.5em)` behavior. */
+#quarto-document-content>p:not(:has(.math.display))+p:not(:has(.math.display)),
+#quarto-document-content section>p:not(:has(.math.display))+p:not(:has(.math.display)) {
+  text-indent: 1.5em;
 }

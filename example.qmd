@@ -68,24 +68,32 @@ theme_update(
 
 This example verifies the `jml-preprint` Quarto extension across HTML (`jml-preprint-html`) and Typst (`jml-preprint-typst`) outputs. Body copy uses STIX Two Text in HTML and New Computer Modern in Typst, paired with Source Sans 3 for headings, captions, and tables [@london2024]. Links such as [Quarto](https://quarto.org) use the brand link color.
 
+Subsequent paragraphs under a heading carry a `1.5em` first-line indent in both HTML and Typst outputs, while the opening paragraph immediately following a heading remains flush left. Maintaining traditional manuscript indentation makes multi-paragraph prose easier to scan during peer review and internal technical editing without adding excessive vertical whitespace.
+
+A third consecutive paragraph confirms that indentation persists consistently across longer passages of body text, preserving balanced line rhythm alongside justified margins in Typst and clean web typography in HTML.
+
 ### Mathematical Notation
 
-Inline equations such as $N_t = N_0 \exp(r t)$ and display equations verify STIX2 MathJax rendering in HTML and New Computer Modern Math in Typst:
+Inline equations such as $N_t = N_0 \exp(r t)$ and numbered display equations such as @eq-negbin verify STIX2 MathJax rendering in HTML and New Computer Modern Math in Typst:
 
 $$
 y_i \sim \text{NegativeBinomial}(\mu_i, \theta), \quad \log(\mu_i) = \beta_0 + \beta_1 x_i + u_{s(i)}
-$$
+$$ {#eq-negbin}
 
 Key verification points:
 
 - Inline author list with Oxford comma, ORCID icons (HTML), and superscript affiliation indices.
 - Stacked affiliations including department and group metadata.
 - Non-first corresponding authors without leading commas.
+- First-line paragraph indentation (`1.5em`) for consecutive paragraphs after the first paragraph under a heading.
+- Numbered display equations with in-text cross-references (`@eq-negbin`).
 - Consistent caption typography (`#254E70`, Source Sans 3) and `2em` float spacing.
 
 ## Results
 
-See @fig-trend and @tbl-summary for float spacing and caption alignment verification.
+See @fig-trend and @tbl-summary for float spacing and caption alignment verification. This opening paragraph under the Results heading remains flush left to anchor the start of the section.
+
+A second paragraph before the first figure verifies that multi-paragraph sections indent cleanly ahead of code-generated floats. The simulated abundance trajectory spans 2010 through 2025 with modest annual growth and observation noise, illustrating typical time-series presentation in marine mammal status reports.
 
 ```{r}
 #| label: fig-trend
@@ -109,7 +117,9 @@ ggplot(trend_df, aes(x = year, y = index)) +
   )
 ```
 
-Following paragraph text should maintain comfortable vertical clearance below the figure caption in both HTML and Typst outputs.
+Following paragraph text should maintain comfortable vertical clearance below the figure caption in both HTML and Typst outputs, starting flush left immediately after the float.
+
+A subsequent paragraph after the figure resumes first-line indentation, providing clear visual separation between consecutive narrative paragraphs before the summary table below.
 
 ```{r}
 #| label: tbl-summary
@@ -135,7 +145,9 @@ gt(summary_df) |>
   )
 ```
 
-Concluding text after the table confirms balanced document rhythm before the bibliography.
+Concluding text after the table confirms balanced document rhythm before the bibliography, remaining flush left immediately beneath the table block.
+
+A final indented paragraph verifies consistent multi-paragraph styling at the close of the Results section, while the reference list below remains unindented in standard bibliography format.
 
 ## References
 

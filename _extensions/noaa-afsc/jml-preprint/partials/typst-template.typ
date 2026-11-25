@@ -184,6 +184,12 @@
     ]
   }
 
+  // Indent consecutive body paragraphs while keeping the first paragraph
+  // after headings, equations, lists, and floats flush left.
+  set par(first-line-indent: 1.5em)
+  show figure.caption: set par(first-line-indent: 0pt)
+  show table: set par(first-line-indent: 0pt)
+
   if line-numbers {
     let step = calc.max(1, line-number-step)
     let ln-numbering = n => if calc.rem(n, step) == 0 {
