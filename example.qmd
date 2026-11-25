@@ -68,9 +68,9 @@ theme_update(
 
 This example verifies the `jml-preprint` Quarto extension across HTML (`jml-preprint-html`) and Typst (`jml-preprint-typst`) outputs. Body copy uses STIX Two Text in HTML and New Computer Modern in Typst, paired with Source Sans 3 for headings, captions, and tables [@london2024]. Links such as [Quarto](https://quarto.org) use the brand link color.
 
-Subsequent paragraphs under a heading carry a `1.5em` first-line indent in both HTML and Typst outputs, while the opening paragraph immediately following a heading remains flush left. Maintaining traditional manuscript indentation makes multi-paragraph prose easier to scan during peer review and internal technical editing without adding excessive vertical whitespace.
+Pairing STIX Two with Source Sans 3 balances accessibility, extended-reading legibility, and established academic publishing conventions. Developed by the Scientific and Technical Information Exchange consortium, STIX Two delivers familiar scholarly serif proportions alongside matching mathematical notation, keeping inline formulas and body prose visually cohesive on screen. Source Sans 3 complements it with open counters, generous spacing, unambiguous character shapes, and tabular numerals, ensuring that headings, figure labels, captions, and dense numerical tables remain clear and accessible across display sizes.
 
-A third consecutive paragraph confirms that indentation persists consistently across longer passages of body text, preserving balanced line rhythm alongside justified margins in Typst and clean web typography in HTML.
+Subsequent paragraphs under a heading carry a `1.5em` first-line indent in both HTML and Typst outputs, while the opening paragraph immediately following a heading remains flush left. Maintaining traditional manuscript indentation makes multi-paragraph prose easier to scan during peer review and internal technical editing without adding excessive vertical whitespace.
 
 ### Mathematical Notation
 
@@ -145,9 +145,9 @@ gt(summary_df) |>
   )
 ```
 
-Concluding text after the table confirms balanced document rhythm before the bibliography, remaining flush left immediately beneath the table block.
+Scientific tables such as @tbl-summary benefit substantially from typefaces that provide native tabular numerals (`tnum`). Unlike proportional numerals—where narrow digits such as `1` occupy less horizontal space than wider digits such as `0` or `8`—tabular numerals assign every digit an identical advance width. This fixed width keeps place values, thousands separators, decimal points, and percentage signs vertically aligned down each column, allowing readers to compare magnitudes, standard errors, and signed trends across rows without visual drift.
 
-A final indented paragraph verifies consistent multi-paragraph styling at the close of the Results section, while the reference list below remains unindented in standard bibliography format.
+Because many otherwise legible sans-serif fonts omit OpenType tabular-figure support or default to proportional figures, `jml-preprint` pairs Source Sans 3 with explicit tabular-numeral rules in both outputs (`font-variant-numeric: tabular-nums` in HTML and `number-width: "tabular"` in Typst). This concluding indented paragraph also confirms consistent multi-paragraph rhythm at the close of the Results section, while the reference list below remains unindented in standard bibliography format.
 
 ## References
 

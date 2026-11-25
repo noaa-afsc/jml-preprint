@@ -114,9 +114,23 @@ figure:has(.quarto-float-caption-top) {
   margin-top: 2em;
 }
 
+/* Remove Quarto's default horizontal rule under level-2 headings
+   to match the Typst template. */
+h2,
+.h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 #quarto-document-content p,
 #quarto-document-content li {
   font-size: 1.15em;
+}
+
+/* Match monospace x-height to STIX Two Text body copy (mirroring Typst's 0.8em
+   raw text scaling); `pre code` keeps higher-specificity `font-size: inherit`. */
+code {
+  font-size: 0.8em;
 }
 
 /* Indent consecutive body paragraphs while keeping the first paragraph after
