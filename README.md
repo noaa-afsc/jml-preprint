@@ -32,15 +32,11 @@ To pull future styling updates into an existing project:
 quarto update noaa-afsc/jml-preprint
 ```
 
-For local development before pushing to GitHub:
 
-```bash
-quarto add /path/to/jml-preprint
-```
 
 ## Usage
 
-Ensure your project contains a `_quarto.yml`:
+Ensure your project contains a `_quarto.yml` with the following minimal config:
 
 ```yaml
 project:
@@ -62,6 +58,14 @@ format:
 ---
 ```
 
+### Caption Color
+
+Figure and table captions default to full brand caption color (`#254E70`) in Source Sans 3 (`color-captions: true`). Set `color-captions: false` (at the document level or per format) to use the hybrid style—keeping the bold label (`Figure 1:`, `Table 1:`) in `#254E70` while setting the caption body in muted text color (`#595959`):
+
+```yaml
+color-captions: false
+```
+
 ### Line Numbers (Typst)
 
 Margin line numbers are disabled by default and can be enabled for `jml-preprint-typst` (for example, when preparing a manuscript for peer review). By default, every line is numbered continuously across the document (`line-number-step: 1`, `line-number-scope: document`):
@@ -79,20 +83,9 @@ Line numbers apply to body text, headings, captions, and references while exclud
 
 ## Starting a New Project
 
-For a full starter project including `_quarto.yml`, `R/theme.R` (`ggplot2`, `gt`, and `knitr` styling), `.gitignore`, and starter `report.qmd`, use the companion template repository (`jml-preprint-template`).
+For a full starter project including `_quarto.yml`, `R/theme.R` (`ggplot2`, `gt`, and `knitr` styling), `.gitignore`, and starter `report.qmd`, use the companion template repository (`noaa-afsc/jml-preprint-template`).
 
-## Publishing & Migrating Existing Projects
-
-### Publishing `jml-preprint`
-
-```bash
-git add .
-git commit -m "Initial jml-preprint extension"
-git tag v1.0.0
-git push -u origin main --tags
-```
-
-### Migrating Existing Projects (e.g., `akhs-aleutians-esr`, `akhs-goa-esr`)
+## Migrating Existing Projects 
 
 1. Add a `_quarto.yml` with `project: { type: default }` and `brand: _extensions/noaa-afsc/jml-preprint/brand.yml` if not already present.
 2. Install the extension: `quarto add noaa-afsc/jml-preprint`.
