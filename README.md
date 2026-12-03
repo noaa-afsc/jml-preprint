@@ -103,6 +103,7 @@ Both formats are designed around WCAG 2.1 AA, Section 508, and PDF/UA-1 standard
 - **Validation**:
   - **PDF/UA & PDF/A**: Install veraPDF with `quarto install verapdf`; Quarto will automatically validate rendered PDFs whenever `pdf-standard` is set.
   - **HTML (`axe-core`)**: Enable interactive browser checks during authoring with `axe: { standard: wcag21aa, best-practice: true }` under `jml-preprint-html`, or run headless desktop/mobile audits via `quarto call axe` (requires Chrome or `quarto install chrome-headless-shell`).
+  - **Automated Section 508 CI & audit guide**: See [SECTION508.md](SECTION508.md) for the full cross-platform automation coverage map, source-level audit filter (`scripts/section508-audit.lua`), brand contrast check (`scripts/check-brand-contrast.R`), and GitHub Actions workflow (`.github/workflows/section508.yml`).
 
 ## Starting a New Project
 

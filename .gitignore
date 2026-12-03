@@ -4,6 +4,9 @@
 example.html
 example.pdf
 example.typ
+_508-evidence/
+_axe-checks/
+_section508-summary.md
 .DS_Store
 
 **/*.quarto_ipynb
