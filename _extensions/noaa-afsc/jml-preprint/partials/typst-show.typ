@@ -118,6 +118,7 @@ $if(filecolor)$
 $endif$
 $if(keywords)$
   keywords: ($for(keywords)$"$keywords$",$endfor$),
+  keywords-title: "$if(labels.keywords)$$labels.keywords$$else$Keywords$endif$",
 $endif$
 $if(toc)$
   toc: $toc$,

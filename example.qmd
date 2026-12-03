@@ -280,20 +280,14 @@ Every color token in `brand.yml` meets WCAG 2.1 AA minimum contrast thresholds (
 contrast_df <- data.frame(
   Token = c("body-text", "heading", "caption", "muted", "link"),
   Hex = c("#212121", "#1C2D42", "#254E70", "#595959", "#005EA8"),
-  `Contrast vs. #FFFFFF` = c(
-    "16.10:1",
-    "13.97:1",
-    "8.74:1",
-    "7.00:1",
-    "6.63:1"
-  ),
-  `WCAG 2.1 Level` = c("AAA", "AAA", "AAA", "AAA", "AA (AAA large)"),
+  Contrast = c("16.10:1", "13.97:1", "8.74:1", "7.00:1", "6.63:1"),
+  `WCAG Level` = c("AAA", "AAA", "AAA", "AAA", "AA"),
   `Primary Usage` = c(
     "Body prose",
-    "Headings, focus ring outer outline, table rules",
-    "Caption labels and table column headers",
-    "Subtitle, metadata, hybrid caption prose, line numbers",
-    "Hyperlinks (paired with underline in prose)"
+    "Headings, focus ring, table rules",
+    "Caption labels and table headers",
+    "Subtitle, metadata, line numbers",
+    "Hyperlinks (underlined in prose)"
   ),
   check.names = FALSE
 )
@@ -314,7 +308,7 @@ Data visualizations should likewise avoid relying on color alone to distinguish 
 #| fig-height: 3.7
 
 set.seed(6291)
-years <- 2015:2025
+years <- seq.Date(as.Date("2015-01-01"), as.Date("2025-01-01"), by = "year")
 n_yr <- length(years)
 region_df <- data.frame(
   year = rep(years, 3),
@@ -372,10 +366,11 @@ Quarto 1.11 propagates `fig-alt` to Mermaid and Graphviz diagrams across both HT
 %%| label: fig-workflow
 %%| fig-cap: "Single-source accessible publishing workflow supported by the `jml-preprint` extension."
 %%| fig-alt: "Flowchart showing a single Quarto manuscript file (example.qmd) branching into two outputs: jml-preprint-html, which applies semantic HTML, ARIA metadata, a two-tone focus ring, MathJax v4 speech and Braille, and axe-core checks; and jml-preprint-typst, which produces a tagged PDF targeting PDF/UA-1 and PDF/A-2a with semantic title tags, alt text on figures and equations, and veraPDF validation."
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EEF2F6', 'primaryTextColor': '#1C2D42', 'primaryBorderColor': '#254E70', 'lineColor': '#254E70'}}}%%
 flowchart LR
-  src["Quarto Source (.qmd)"]
-  html["jml-preprint-html<br/>WCAG 2.1 AA · MathJax v4 · axe"]
-  pdf["jml-preprint-typst<br/>PDF/UA-1 · PDF/A-2a · veraPDF"]
+  src["Quarto Source<br/>example.qmd"]
+  html["jml-preprint-html<br/>WCAG 2.1 AA · MathJax v4<br/>axe-core checks"]
+  pdf["jml-preprint-typst<br/>PDF/UA-1 · PDF/A-2a<br/>veraPDF validation"]
   src --> html
   src --> pdf
 ```

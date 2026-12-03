@@ -19,6 +19,8 @@ contributes:
     html:
       # Effective 192 DPI with Quarto's default `fig-format: retina` (2x).
       fig-dpi: 96
+      # Keep `description` in <meta name="description"> without duplicating the abstract in the title block.
+      hide-description: true
       theme:
         - brand
         - styles/custom.scss

@@ -42,6 +42,11 @@ $focus-ring-outline-offset: 2px !default;
   margin-bottom: 2rem;
 }
 
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(+ .abstract),
+#title-block-header.quarto-title-block.default .quarto-title-meta:has(+ .keywords) {
+  margin-bottom: 1.25rem;
+}
+
 /* Inline author list */
 .custom-author-row {
   font-size: 1.15rem;
@@ -116,10 +121,11 @@ $focus-ring-outline-offset: 2px !default;
   display: none;
 }
 
-.corresponding-note a {
+#title-block-header.quarto-title-block.default .corresponding-note a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
 }
 
 /* Insert ", " between corresponding emails without a template-side
@@ -136,31 +142,49 @@ $focus-ring-outline-offset: 2px !default;
   color: var(--brand-muted, #595959);
 }
 
-/* Abstract and keywords blocks (title-metadata parity with Typst) */
-#title-block-header .abstract {
-  margin-top: 1.25rem;
-  margin-bottom: 1rem;
+/* Abstract and keywords blocks (title-metadata parity with Typst; matches
+   Quarto's #title-block-header.quarto-title-block.default selector specificity) */
+#title-block-header.quarto-title-block.default .abstract {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
 }
 
-#title-block-header .abstract .block-title,
-#title-block-header .keywords .block-title {
+#title-block-header.quarto-title-block.default .abstract:last-child {
+  margin-bottom: 2rem;
+}
+
+#title-block-header.quarto-title-block.default .abstract .block-title {
   font-family: $headings-font-family;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--brand-heading, #1C2D42);
+  opacity: 1;
+  text-transform: none;
   margin-top: 0;
   margin-bottom: 0.35rem;
-  text-transform: none;
 }
 
-#title-block-header .keywords {
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
+#title-block-header.quarto-title-block.default .abstract>p {
+  font-size: 0.92rem;
+}
+
+#title-block-header.quarto-title-block.default .keywords {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 0.88rem;
   color: var(--brand-muted, #595959);
 }
 
-#title-block-header .keywords p {
+#title-block-header.quarto-title-block.default .keywords>p {
+  font-size: inherit;
   margin-bottom: 0;
+}
+
+#title-block-header.quarto-title-block.default .keywords .keywords-label {
+  font-family: $headings-font-family;
+  font-weight: 600;
+  color: var(--brand-heading, #1C2D42);
+  margin-right: 0.25em;
 }
 
 /* Crisp link underline for WCAG 1.4.1 non-color distinction in body prose */

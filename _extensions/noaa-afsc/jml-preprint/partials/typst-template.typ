@@ -15,6 +15,8 @@
   subtitle: none,
   authors: (),
   affiliations: (),
+  keywords: (),
+  keywords-title: "Keywords",
   date: none,
   abstract-title: none,
   abstract: none,
@@ -98,10 +100,12 @@
   show heading.where(level: 3): set block(above: 1.15em, below: 0.5em)
 
   // Style Typst's semantic `title` element to match scholarly heading scale
-  // while preserving PDF title tagging for PDF/UA-1.
+  // while preserving PDF title tagging for PDF/UA-1. Reset size to `fontsize`
+  // first so `title-size` (in `em`) does not compound on Typst's built-in title scale.
   show std.title: it => {
     set par(leading: 0.45em, justify: false)
     set text(font: heading-family) if heading-family != none
+    set text(size: fontsize)
     set text(weight: heading-weight)
     set text(style: heading-style) if heading-style != "normal"
     set text(fill: heading-color) if heading-color != black
@@ -122,7 +126,7 @@
     }
   }
 
-  let has-title-block = title != none or authors != () or date != none or abstract != none
+  let has-title-block = title != none or authors != () or date != none or abstract != none or keywords != ()
   if has-title-block {
     place(
       top,
@@ -214,8 +218,32 @@
         }
 
         #if abstract != none {
-          block(inset: 2em)[
-            #text(weight: "semibold")[#abstract-title] #h(1em) #abstract
+          block(width: 100%, above: 1.25em, below: 0em)[
+            #block(above: 0em, below: 0.4em)[
+              #text(
+                size: fontsize * 0.95,
+                weight: 600,
+                fill: heading-color,
+                ..if heading-family != none { (font: heading-family) } else { (:) },
+              )[#abstract-title]
+            ]
+            #set par(justify: true)
+            #set text(size: fontsize * 0.92)
+            #abstract
+          ]
+        }
+
+        #if keywords != () {
+          block(width: 100%, above: if abstract != none { 0.85em } else { 1.25em }, below: 0em)[
+            #set text(size: fontsize * 0.88, fill: muted-color)
+            #set par(leading: 0.6em, justify: false)
+            #text(
+              weight: 600,
+              fill: heading-color,
+              ..if heading-family != none { (font: heading-family) } else { (:) },
+            )[#keywords-title:]
+            #h(0.35em)
+            #keywords.join(", ")
           ]
         }
       ],
@@ -246,7 +274,7 @@
   // display equations, and lists flush left.
   set par(first-line-indent: 1.5em)
   show figure.caption: set par(first-line-indent: 0pt)
-  show table: set par(first-line-indent: 0pt)
+  show table: set par(first-line-indent: 0pt, justify: false)
   show footnote.entry: set par(first-line-indent: 0pt)
   // Booktabs-style table typography and rules: size from `fontsize` rather than
   // `em` so nested `gt` font-size rules do not compound.
@@ -337,6 +365,7 @@
   authors: (),
   affiliations: (),
   keywords: (),
+  keywords-title: "Keywords",
   date: none,
   abstract-title: none,
   abstract: none,
@@ -411,6 +440,8 @@
     subtitle: subtitle,
     authors: authors,
     affiliations: affiliations,
+    keywords: keywords,
+    keywords-title: keywords-title,
     date: date,
     abstract-title: abstract-title,
     abstract: abstract,
