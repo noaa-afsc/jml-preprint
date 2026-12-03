@@ -4,14 +4,14 @@ A Quarto brand and multi-format extension providing consistent scientific prepri
 
 ## What's Included
 
-- **Shared branding (`brand.yml`)**: Color palette (`body-text`, `heading`, `muted`, `link`, `caption`), typography (`STIX Two Text` body, `Source Sans 3` headings and tables), and Bootstrap tabular-numeral table styling.
-- **HTML format (`jml-preprint-html`)**: Custom scientific title block (`title-metadata.html`) with inline authors, Oxford comma, ORCID badges, stacked affiliations, corresponding author footnote, and right-aligned render date; consolidated SCSS (`styles/custom.scss`) wired to brand palette variables; MathJax STIX2 configuration.
-- **Typst format (`jml-preprint-typst`)**: Custom article layout (`typst-template.typ`, `typst-show.typ`) using `New Computer Modern` and `New Computer Modern Math`, left-aligned captions in brand caption color, `Source Sans 3` tabular tables, `2em` float spacing, and optional margin line numbers (`line-numbers: true`).
-- **Shared defaults**: `date-format: "MMMM YYYY"`, `citeproc: true`, `number-sections: false`, and silent code execution defaults (`echo: false`, `warning: false`, `message: false`).
+- **Shared branding (`brand.yml`)**: WCAG 2.1 AA/AAA color palette (`body-text`, `heading`, `muted`, `link`, `caption`), typography (`STIX Two Text` body, `Source Sans 3` headings and tables), and Bootstrap tabular-numeral table styling.
+- **HTML format (`jml-preprint-html`)**: Custom semantic title block (`title-metadata.html`) with inline authors, Oxford comma, accessible ORCID badges (`aria-label`), semantic `<ol>` affiliations, corresponding-author dagger footnote, `<time>` render date, abstract/keywords parity, consolidated SCSS (`styles/custom.scss`) wired to brand palette and Quarto 1.11 two-tone focus-ring variables, and MathJax v4 STIX2 configuration (preserving built-in speech/Braille exploration).
+- **Typst format (`jml-preprint-typst`)**: Custom article layout (`typst-template.typ`, `typst-show.typ`) using `New Computer Modern` and `New Computer Modern Math`, semantic `#title()`, structured PDF document metadata (`title`, `author` array, `description`, `keywords`, BCP 47 `lang`/`region`), left-aligned captions in brand caption color, `Source Sans 3` tabular tables with semantic `table.header` styling, `2em` float spacing, optional Lists of Figures/Tables (`lof: true`, `lot: true`), and optional margin line numbers (`line-numbers: true`, automatically tagged as PDF artifacts).
+- **Shared defaults**: `date-format: "MMMM YYYY"`, `citeproc: true`, `number-sections: false`, accessibility Lua filter (`filters/accessibility.lua` for inline math `alt` text and Typst `{lang="..."}` spans/divs), and silent code execution defaults (`echo: false`, `warning: false`, `message: false`).
 
 ## Requirements
 
-- Quarto `>= 1.8.0`
+- Quarto `>= 1.11.0` (includes Typst `>= 0.15.1`, multi-standard PDF/UA-1 + PDF/A-2a support, diagram `fig-alt`, two-tone focus rings, and `axe-core` integration)
 - A `_quarto.yml` file in the consuming project (`project: { type: default }`) so Quarto merges the extension's `brand.yml`. To ensure brand styling also applies under `quarto preview` (e.g., Positron's Preview button), include `brand: _extensions/noaa-afsc/jml-preprint/brand.yml` in `_quarto.yml` (see [Usage](#usage)).
 - **Fonts**:
   - HTML loads `STIX Two Text` and `Source Sans 3` automatically from Google Fonts.
@@ -79,7 +79,30 @@ format:
     # line-number-scope: page
 ```
 
-Line numbers apply to body text, headings, captions, and references while excluding the title block, table of contents, figure bodies, table cells, and footnotes.
+Line numbers apply to body text, headings, captions, and references while excluding the title block, table of contents, figure bodies, table cells, and footnotes. Typst 0.15 automatically marks margin line numbers as PDF `line-number` artifacts so they do not interrupt screen readers.
+
+### Accessibility
+
+Both formats are designed around WCAG 2.1 AA, Section 508, and PDF/UA-1 standards:
+
+- **Color contrast**: All `brand.yml` palette tokens meet WCAG 2.1 AA against `#FFFFFF` (`body-text` 16.10:1, `heading` 13.97:1, `caption` 8.74:1, `muted` 7.00:1, `link` 6.63:1), and external links are underlined in prose in both HTML and Typst so links never rely on color alone.
+- **Typst PDF/UA-1 & PDF/A-2a**: Typst emits Tagged PDFs by default without failing drafts that omit alt text. To enforce strict conformance during compilation (recommended for final manuscripts and demonstrated in `example.qmd`), opt in via `pdf-standard`:
+
+  ```yaml
+  format:
+    jml-preprint-typst:
+      pdf-standard: [a-2a, ua-1]
+  ```
+
+  When `pdf-standard: ua-1` is enabled, every figure, diagram, and equation must provide alternative text:
+  - **Figures & diagrams**: Set `fig-alt` on code cells, images, and Mermaid/Graphviz diagrams.
+  - **Display equations**: Use Quarto's native attribute syntax: `$$ ... $$ {#eq-model alt="Plain-language description"}`.
+  - **Inline & unnumbered equations**: Wrap the formula in a span with `alt` (handled by `filters/accessibility.lua`): `[$N_t = N_0 \exp(r t)$]{alt="Population size N at time t..."}`. In HTML, the filter unwraps the span so MathJax v4 handles speech and Braille cleanly.
+  - **Language spans & divs**: Tag inline phrases or blocks in another language with `[...]{lang="es"}` or `::: {lang="es"}` (propagated to `<span lang="...">` in HTML and `#text(lang: "...")` in Typst by `filters/accessibility.lua`).
+
+- **Validation**:
+  - **PDF/UA & PDF/A**: Install veraPDF with `quarto install verapdf`; Quarto will automatically validate rendered PDFs whenever `pdf-standard` is set.
+  - **HTML (`axe-core`)**: Enable interactive browser checks during authoring with `axe: { standard: wcag21aa, best-practice: true }` under `jml-preprint-html`, or run headless desktop/mobile audits via `quarto call axe` (requires Chrome or `quarto install chrome-headless-shell`).
 
 ## Starting a New Project
 
