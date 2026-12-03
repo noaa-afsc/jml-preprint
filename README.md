@@ -101,7 +101,7 @@ Both formats are designed around WCAG 2.1 AA, Section 508, and PDF/UA-1 standard
   - **Language spans & divs**: Tag inline phrases or blocks in another language with `[...]{lang="es"}` or `::: {lang="es"}` (propagated to `<span lang="...">` in HTML and `#text(lang: "...")` in Typst by `filters/accessibility.lua`).
 
 - **Validation**:
-  - **PDF/UA & PDF/A**: Install veraPDF with `quarto install verapdf`; Quarto will automatically validate rendered PDFs whenever `pdf-standard` is set.
+  - **PDF/UA & PDF/A**: Install veraPDF with `quarto install verapdf`; Quarto will automatically validate rendered PDFs whenever `pdf-standard` is set. Note that Adobe Acrobat Pro's Accessibility Checker uses Adobe's own rule set and reports a known false positive (*Lists → Lbl and LBody*) on Typst footnotes because Typst validly nests `<Lbl>` inside `<Note>` per PDF/UA-1 (see the [Typst accessibility guide](https://typst.app/docs/guides/accessibility/)); use veraPDF or [PAC](https://pac.pdf-accessibility.org/en) for authoritative PDF/UA-1 validation.
   - **HTML (`axe-core`)**: Enable interactive browser checks during authoring with `axe: { standard: wcag21aa, best-practice: true }` under `jml-preprint-html`, or run headless desktop/mobile audits via `quarto call axe` (requires Chrome or `quarto install chrome-headless-shell`).
 
 ## Starting a New Project
