@@ -107,7 +107,7 @@ Both formats are designed around WCAG 2.1 AA, Section 508, and PDF/UA-1 standard
 
 ## Starting a New Project
 
-For a full starter project including `_quarto.yml`, `R/theme.R` (`ggplot2`, `gt`, and `knitr` styling), `.gitignore`, and starter `report.qmd`, use the companion template repository (`noaa-afsc/jml-preprint-template`).
+For a full starter project including `_quarto.yml`, `R/theme.R` (`ggplot2`, `gt`, and `knitr` styling), `.gitignore`, starter `report.qmd`, and an automated Section 508 / WCAG 2.1 AA GitHub Actions workflow (`SECTION508.md`, audit scripts, and evidence bundle), use the companion template repository (`noaa-afsc/jml-preprint-template`).
 
 ## Migrating Existing Projects 
 
