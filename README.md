@@ -14,9 +14,9 @@ A Quarto brand and multi-format extension providing consistent scientific prepri
 - Quarto `>= 1.11.0` (includes Typst `>= 0.15.1`, multi-standard PDF/UA-1 + PDF/A-2a support, diagram `fig-alt`, two-tone focus rings, and `axe-core` integration)
 - A `_quarto.yml` file in the consuming project (`project: { type: default }`) so Quarto merges the extension's `brand.yml`. To ensure brand styling also applies under `quarto preview` (e.g., Positron's Preview button), include `brand: _extensions/noaa-afsc/jml-preprint/brand.yml` in `_quarto.yml` (see [Usage](#usage)).
 - **Fonts**:
-  - HTML loads `STIX Two Text` and `Source Sans 3` automatically from Google Fonts.
-  - Typst requires `New Computer Modern` and `New Computer Modern Math` installed locally (`Source Sans 3` is resolved via `brand.yml` / local installation).
-  - R plots rendered with `ragg_png` require `Source Sans 3` installed locally.
+  - HTML loads `STIX Two Text` and `Source Sans 3` automatically from Google Fonts via `brand.yml`.
+  - Typst uses `New Computer Modern` and `New Computer Modern Math` (bundled with Typst) and downloads `Source Sans 3` automatically from Google Fonts via `brand.yml` (cached under `.quarto/typst/fonts/`). Installing `Source Sans 3` locally is still recommended for full italic weights (e.g., `MediumItalic` level-3 headings and `BoldItalic` table row groups), extended glyphs (such as Greek symbols and subscripts in tables), and offline renders.
+  - R plots rendered with `ragg_png` require `Source Sans 3` installed locally (system fonts only; does not read Quarto's Typst font cache).
 
 ## Installing & Updating
 
